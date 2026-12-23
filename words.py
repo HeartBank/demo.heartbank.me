@@ -1,6 +1,6 @@
 """Every word on the drawings: key -> (English, Khmer). The Khmer is our own draft until a native reader approves it."""
 W = {
- "title": ("Keep the moments people gave you.", "រក្សាទុកអនុស្សាវរីយ៍ ដែលគេបានផ្តល់ឱ្យអ្នក។"),
+ "title": ("Keep the moments people gave you.", "<span class=nb>រក្សាទុកអនុស្សាវរីយ៍</span> <span class=nb>ដែលគេបានផ្តល់ឱ្យអ្នក។</span>"),
  "lede": ("heartbank.me will be a private place for the photos, voices and thank-yous you want to hold on to. We are building it now.",
           "heartbank.me នឹងក្លាយជាកន្លែងឯកជន សម្រាប់រូបថត សំឡេង និងពាក្យអរគុណ ដែលអ្នកចង់រក្សាទុក។ យើងកំពុងសាងសង់វានៅពេលនេះ។"),
  "mo_n": ("B-Momento™", "B-Momento™"), "mo_h": ("A moment on a sticker.", "អនុស្សាវរីយ៍នៅលើស្ទីគ័រ"),

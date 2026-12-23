@@ -154,3 +154,5 @@ footer p{margin-bottom:12px}.nw{white-space:nowrap}.wide footer .nw{white-space:
 .kmd{font-size:12px;line-height:1.7;color:var(--ink-dim)}
 /* the heartbeat's numbers (brand/motion.css holds the beat itself) */
 @media (prefers-reduced-motion:reduce){.beating{animation:none!important}}
+
+.nb{white-space:nowrap}
