@@ -72,7 +72,7 @@ li a{color:var(--fg);display:inline-flex;align-items:center;min-height:44px;text
 <main>
 <div class="top"><span class="wm" role="img" aria-label="HeartBank®">Heart<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="@EMBLEM@"/></svg>ank<sup>®</sup></span><button type="button" class="share" id="share"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Share</button></div>
 <h1>heartbank.me drawings</h1>
-<p>This is the page that will greet people at heartbank.me, before it is built. It is a private place for the photos, voices and thank-yous you want to hold on to.</p><a class="see" href="Phone.html"><img src="og.png" width="1200" height="630" alt="The top of the page: a sunlit shelf with a mug, a red stone and books, and a grandmother waving on a phone."></a>
+<p>This is the page that will greet people at heartbank.me, before it is built. It will be a private place for the photos, voices and thank-yous you want to hold on to.</p><a class="see" href="Phone.html"><img src="og.png" width="1200" height="630" alt="The top of the page: a sunlit shelf with a mug, a red stone and books, and a grandmother waving on a phone."></a>
 <a class="start" href="wall.html">See every screen at once</a>
 @ROWS@
 <small>Drawings, not the real site. Nothing here can be used yet, and the code on the drawn sticker opens nothing. The people are made up. The Khmer is our own draft until a native reader approves it. Visits are counted without cookies.</small>

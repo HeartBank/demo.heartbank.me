@@ -137,8 +137,9 @@ def scene(w, h, shelf, things, win, cls=""):
 def big_mug(w=700, h=360):
     return '<svg viewBox="0 0 %d %d" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><clipPath id="bm%d"><rect width="%d" height="%d"/></clipPath></defs><g clip-path="url(#bm%d)"><g fill="var(--sun)" transform="translate(40 -60) skewX(-24)"><path d="M120 0h150v600h-150zM300 0h150v600h-150z"/></g>%s</g></svg>' % (w, h, w, w, h, w, at(w * .54, h + 60, mug(False), 2.5, -3))
 def big_gem(w=510, h=250):
-    rays = "".join('<path d="M0 0 L%.1f %.1f L%.1f %.1f Z" fill="#ff8a96" opacity=".055"/>' % (420*math.cos(a), 420*math.sin(a), 420*math.cos(a+.13), 420*math.sin(a+.13)) for a in [i * math.pi / 9 for i in range(18)])
-    return '<svg viewBox="0 0 %d %d" preserveAspectRatio="xMidYMid slice" aria-hidden="true">%s</svg>' % (w, h, at(w/2, h/2, rays + gem(92, True)))
+    f, k = uid("rf"), uid("rm")
+    rays = "".join('<path d="M0 0 L%.1f %.1f L%.1f %.1f Z" fill="#ff8a96" opacity=".10"/>' % (420*math.cos(a), 420*math.sin(a), 420*math.cos(a+.13), 420*math.sin(a+.13)) for a in [i * math.pi / 9 for i in range(18)])
+    return '<svg viewBox="0 0 %d %d" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><radialGradient id="%s" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="%d"><stop offset=".45" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient><mask id="%s" maskUnits="userSpaceOnUse" x="-420" y="-420" width="840" height="840"><circle r="420" fill="url(#%s)"/></mask></defs>%s</svg>' % (w, h, f, h / 2, k, f, at(w/2, h/2, '<g mask="url(#%s)">%s</g>' % (k, rays) + gem(92, True)))
 def big_book(w=510, h=250):
     slip = lambda x, r, c: '<g transform="translate(%d -196) rotate(%d)"><rect x="-26" y="-34" width="52" height="60" rx="4" fill="%s"/>%s<path d="M-14 -4h28M-14 5h18" stroke="#29347a" stroke-width="3" stroke-linecap="round" opacity=".6"/></g>' % (x, r, c, heart(0, -19, 13, "#e4572e"))
     return '<svg viewBox="0 0 %d %d" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><ellipse cx="%d" cy="%d" rx="130" ry="9" fill="#0b3a52" opacity=".25"/>%s</svg>' % (w, h, w/2, h - 14, at(w/2, h - 16, slip(-34, -12, "#fff") + slip(12, 5, "#ffe2b8") + slip(50, 15, "#fff") + yearbook(196), .92, -4))

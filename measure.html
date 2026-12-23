@@ -5,7 +5,8 @@ F.forEach(([f,w])=>{const i=document.createElement('iframe');i.width=w;i.height=
  if(d.documentElement.scrollWidth>w+0.5)bad.push('wide '+d.documentElement.scrollWidth);
  d.querySelectorAll('input,textarea').forEach(x=>{if(parseFloat(i.contentWindow.getComputedStyle(x).fontSize)<16)bad.push('field<16')});
  d.querySelectorAll('button').forEach(x=>{const r=x.getBoundingClientRect();if(r.height<44)bad.push('tap '+Math.round(r.height)+' '+x.textContent.slice(0,20))});
- d.querySelectorAll('h1,p,b,button,span,dd,small').forEach(x=>{const r=x.getBoundingClientRect();if(r.width&&(r.right>w+0.5||r.left<-0.5)&&!x.closest('.samp'))bad.push('out '+x.textContent.slice(0,20))});
+ d.querySelectorAll('h1,h2,h3,p').forEach(x=>{if(!x.closest('.sr,svg')&&x.scrollWidth>x.clientWidth+1)bad.push('spills '+x.textContent.slice(0,20))});
+ d.querySelectorAll('h1,h2,h3,a,p,b,button,span,dd,small').forEach(x=>{const r=x.getBoundingClientRect();if(r.width&&(r.right>w+0.5||r.left<-0.5)&&!x.closest('.samp'))bad.push('out '+x.textContent.slice(0,20))});
  // contrast: every element holding its own text, against the nearest solid ground (paper art and pictures excluded)
  const cv=document.createElement('canvas').getContext('2d',{willReadFrequently:true}),px=c=>{cv.clearRect(0,0,1,1);cv.fillStyle=c;cv.fillRect(0,0,1,1);return [...cv.getImageData(0,0,1,1).data]},
  lum=c=>{const l=c.slice(0,3).map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4});return .2126*l[0]+.7152*l[1]+.0722*l[2]};
