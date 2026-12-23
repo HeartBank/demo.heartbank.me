@@ -1,0 +1,16 @@
+<!doctype html><body><script>
+const F=@F@,out={};let left=F.length;
+F.forEach(([f,w])=>{const i=document.createElement('iframe');i.width=w;i.height=100;i.style.border=0;i.src=f;i.onload=async()=>{const d=i.contentDocument;await d.fonts.ready;
+ const el=d.body.firstElementChild,bad=[];
+ if(d.documentElement.scrollWidth>w+0.5)bad.push('wide '+d.documentElement.scrollWidth);
+ d.querySelectorAll('input,textarea').forEach(x=>{if(parseFloat(i.contentWindow.getComputedStyle(x).fontSize)<16)bad.push('field<16')});
+ d.querySelectorAll('button').forEach(x=>{const r=x.getBoundingClientRect();if(r.height<44)bad.push('tap '+Math.round(r.height)+' '+x.textContent.slice(0,20))});
+ d.querySelectorAll('h1,p,b,button,span,dd,small').forEach(x=>{const r=x.getBoundingClientRect();if(r.width&&(r.right>w+0.5||r.left<-0.5)&&!x.closest('.samp'))bad.push('out '+x.textContent.slice(0,20))});
+ // contrast: every element holding its own text, against the nearest solid ground (paper art and pictures excluded)
+ const cv=document.createElement('canvas').getContext('2d',{willReadFrequently:true}),px=c=>{cv.clearRect(0,0,1,1);cv.fillStyle=c;cv.fillRect(0,0,1,1);return [...cv.getImageData(0,0,1,1).data]},
+ lum=c=>{const l=c.slice(0,3).map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4});return .2126*l[0]+.7152*l[1]+.0722*l[2]};
+ d.querySelectorAll('body *').forEach(x=>{if(x.closest('svg')||![...x.childNodes].some(n=>n.nodeType==3&&n.data.trim()))return;const g=e=>i.contentWindow.getComputedStyle(e);let e=x,b=[255,255,255,255];while(e){const c=px(g(e).backgroundColor);if(c[3]>250){b=c;break}e=e.parentElement}
+  const fg=px(g(x).color),a=lum(fg),q=lum(b),k=(Math.max(a,q)+.05)/(Math.min(a,q)+.05);if(k<4.5)bad.push('contrast '+k.toFixed(1)+' '+x.textContent.trim().slice(0,18))});
+ d.querySelectorAll('.btn:not(.ghost),.mic,.pb').forEach(x=>{const e=px(i.contentWindow.getComputedStyle(x).backgroundColor),b=px(i.contentWindow.getComputedStyle(d.body).backgroundColor),a=lum(e),q=lum(b);if(e[3]>250&&(Math.max(a,q)+.05)/(Math.min(a,q)+.05)<3)bad.push('button melts into the page')});
+ out[f]=[Math.ceil(el.getBoundingClientRect().height),bad];if(!--left){document.body.innerHTML='<pre id=r>'+JSON.stringify(out)+'</pre>'}};document.body.append(i)});
+</script>
