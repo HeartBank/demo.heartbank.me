@@ -1,0 +1,61 @@
+{
+ "$comment": "What makes this demo site itself. The template is kit/ (a copy of brand.333.eco/demo/).",
+ "host": "demo.heartbank.me",
+ "name": "heartbank.me",
+ "body": "heartbank",
+ "accent": [
+  "#c95103",
+  "#ff9a4d"
+ ],
+ "canvases": [
+  {}
+ ],
+ "hero": {
+  "pins": [
+   "Phone.html",
+   "PhoneDark.html",
+   "PhoneKm.html",
+   "Phone.html",
+   "PhoneDark.html"
+  ],
+  "lede": {
+   "en": "The heartbank.me page, drawn before it went live: a private place for the photos, voices and thank-yous you want to hold on to.",
+   "km": "ទំព័រ heartbank.me គូរមុនពេលចេញផ្សាយ៖ កន្លែងឯកជនសម្រាប់រូបថត សំឡេង និងពាក្យអរគុណ ដែលអ្នកចង់រក្សាទុក។"
+  }
+ },
+ "og": {
+  "title": "heartbank.me: drawings",
+  "description": "Drawings of the heartbank.me page, a private place to keep the moments people gave you. English and Khmer.",
+  "alt": "A woman draws a phone screen at a table. Drawings of the heartbank.me page hang from a line on the wall above her."
+ },
+ "address": "heartbank.me",
+ "groups": [
+  {
+   "id": "me",
+   "pages": [
+    "me"
+   ],
+   "name": {
+    "en": "The front page",
+    "km": "ទំព័រមុខ"
+   },
+   "say": {
+    "en": "Keep the moments people gave you. On a phone and on a computer, by day and by night.",
+    "km": "រក្សាទុកពេលវេលាដែលមនុស្សបានផ្តល់ឱ្យអ្នក។ នៅលើទូរសព្ទ និងកុំព្យូទ័រ ពេលថ្ងៃ និងពេលយប់។"
+   },
+   "covers": [
+    "Phone.html",
+    "PhoneDark.html",
+    "PhoneKm.html"
+   ]
+  }
+ ],
+ "small": {
+  "en": "HeartBank® is a data bank of gratitude. It is not a chartered bank or financial institution; it does not provide banking services, hold deposits, or extend credit. These are drawings. They charge nobody, and nothing in them is live. They were drawn before the live page, and the live page is the one to trust. The code on the drawn sticker opens nothing, and the people are made up. The Khmer is our own placeholder until a native reader approves it. Hidden from search by named crawler; shareable by link. This site counts visits without cookies.",
+  "km": "HeartBank® ជាឃ្លាំងទិន្នន័យនៃការដឹងគុណ។ វាមិនមែនជាធនាគារមានអាជ្ញាប័ណ្ណ ឬស្ថាប័នហិរញ្ញវត្ថុទេ ហើយមិនផ្តល់សេវាធនាគារ មិនទទួលរក្សាប្រាក់បញ្ញើ ឬផ្តល់ឥណទានឡើយ។ ទាំងនេះជាគំនូរ។ វាមិនគិតប្រាក់ពីនរណាទេ ហើយគ្មានអ្វីក្នុងគំនូរដំណើរការពិតឡើយ។ វាត្រូវបានគូរមុនទំព័រពិត ដូច្នេះសូមជឿលើទំព័រពិតដែលកំពុងដំណើរការ។ កូដនៅលើស្លាកដែលបានគូរមិនបើកអ្វីឡើយ ហើយមនុស្សក្នុងគំនូរគ្រាន់តែប្រឌិត។ ភាសាខ្មែរនេះជាសេចក្តីព្រាងរបស់យើង រង់ចាំការពិនិត្យពីអ្នកភាសាខ្មែរ។ ទំព័រនេះមិនបង្ហាញក្នុងម៉ាស៊ីនស្វែងរកទេ តែអាចចែករំលែកតាមតំណបាន។ ទំព័រនេះរាប់ចំនួនអ្នកមកមើលដោយមិនប្រើខូគី។"
+ },
+ "media": {
+  "register": "M-0092",
+  "credit": "HeartBank®"
+ }
+}

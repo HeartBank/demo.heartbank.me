@@ -14,4 +14,4 @@ def card(lang, out):
         subprocess.run(["magick", png, "-crop", "1200x630+0+0", "+repage", "-strip", png], check=True)
     print(out, os.path.getsize(png))
 card("en", "og-en.png"); card("km", "og-km.png")
-io.open(os.path.join(HERE, "og.png"), "wb").write(io.open(os.path.join(HERE, "og-en.png"), "rb").read())
+# og.png, the front page's card, comes from kit/shots.mjs now
